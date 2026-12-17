@@ -4,6 +4,7 @@
       :id="backupArchive.id"
       size="medium"
       :label="title"
+      :to="{ name: '/admin/backup-archive/[id]/general', params: { id: backupArchive.id } }"
       icon="object:backup-archive-item"
     />
     <VtsCardRowList>
@@ -39,7 +40,7 @@
             v-if="job !== undefined"
             size="small"
             icon="object:backup-job"
-            :to="{ name: '/admin/backup-and-replication/jobs' }"
+            :to="{ name: '/admin/backup-job/[id]/logs', params: { id: job.id } }"
           >
             {{ job.name ?? t('untitled') }}
           </UiLink>
